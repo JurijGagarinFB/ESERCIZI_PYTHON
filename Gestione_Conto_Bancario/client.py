@@ -13,26 +13,28 @@ def start_client():
         
         if scelta == "1":
             tipo = input("Tipo (D/P): ")
-            if tipo != "D" and tipo != "P":
-                continue
-            importo = input("Importo: ")
             
-            messaggio = saldo + ";" + limite + ";" + prelevato_oggi + ";" + tipo + ";" + importo
-            
-            client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-            client.connect(("127.0.0.1", 12345))
-            client.send(messaggio.encode())
-            
-            risposta = client.recv(1024).decode()
-            client.close()
-            
-            parti = risposta.split(";")
-            saldo = parti[0]
-            prelevato_oggi = parti[1]
-            esito = parti[2]
-            
-            print(esito)
-            storico = storico + esito + "\n"
+            if tipo == "D" or tipo == "P":
+                importo = input("Importo: ")
+                
+                messaggio = saldo + ";" + limite + ";" + prelevato_oggi + ";" + tipo + ";" + importo
+                
+                client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+                client.connect(("127.0.0.1", 12345))
+                client.send(messaggio.encode())
+                
+                risposta = client.recv(1024).decode()
+                client.close()
+                
+                parti = risposta.split(";")
+                saldo = parti[0]
+                prelevato_oggi = parti[1]
+                esito = parti[2]
+                
+                print(esito)
+                storico = storico + esito + "\n"
+            else:
+                print("Tipo non valido")
             
         elif scelta == "2":
             messaggio = saldo + ";" + limite + ";" + prelevato_oggi + ";INTERESSI;0"
